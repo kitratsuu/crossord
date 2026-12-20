@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/site";
 import { services } from "@/app/services/data";
 import { posts } from "@/app/blog/data";
 import { legalPages } from "@/app/legal/data";
+import { projects } from "@/app/work/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
@@ -27,6 +28,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),
+    ...projects
+      .filter((p) => p.caseStudy)
+      .map((p) => ({
+        url: `${base}/work/${p.slug}`,
+        lastModified: new Date(),
+        changeFrequency: "yearly" as const,
+        priority: 0.6,
+      })),
     ...legalPages.map((l) => ({
       url: `${base}/legal/${l.slug}`,
       changeFrequency: "yearly" as const,

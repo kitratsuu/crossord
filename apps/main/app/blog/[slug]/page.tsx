@@ -58,13 +58,13 @@ export default async function BlogPostPage({
   };
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-transparent">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       {/* ARTICLE HERO */}
-      <section className="relative overflow-hidden bg-[#070B17] text-white">
+      <section className="relative overflow-hidden bg-transparent text-fg">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.15]"
           style={{
@@ -81,7 +81,7 @@ export default async function BlogPostPage({
             {/* Back */}
             <Link
               href="/blog"
-              className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-white/50 transition-colors hover:text-white"
+              className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-fg/50 transition-colors hover:text-fg"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to Insights
@@ -95,17 +95,17 @@ export default async function BlogPostPage({
             </div>
 
             {/* Title */}
-            <h1 className="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
               {post.title}
             </h1>
 
             {/* Excerpt */}
-            <p className="mt-7 max-w-2xl text-base leading-7 text-white/55 sm:text-lg">
+            <p className="mt-7 max-w-2xl text-base leading-7 text-fg/55 sm:text-lg">
               {post.excerpt}
             </p>
 
             {/* Meta */}
-            <div className="mt-9 flex flex-wrap items-center gap-5 text-sm text-white/45">
+            <div className="mt-9 flex flex-wrap items-center gap-5 text-sm text-fg/45">
               <div className="flex items-center gap-2">
                 <CalendarDays className="h-4 w-4 text-primary" />
                 {new Date(post.date).toLocaleDateString("en-US", {
@@ -115,7 +115,7 @@ export default async function BlogPostPage({
                 })}
               </div>
 
-              <div className="h-1 w-1 rounded-full bg-white/20" />
+              <div className="h-1 w-1 rounded-full bg-fg/20" />
 
               <div className="flex items-center gap-2">
                 <Clock3 className="h-4 w-4 text-primary" />5 min read
@@ -126,30 +126,30 @@ export default async function BlogPostPage({
       </section>
 
       {/* ARTICLE */}
-      <section className="bg-white">
+      <section className="bg-transparent">
         <div className="container mx-auto px-6 py-16 lg:px-8 lg:py-24">
           <div className="grid gap-14 lg:grid-cols-[minmax(0,720px)_260px] lg:justify-center">
             {/* Content */}
             <article>
-              <div className="mb-10 rounded-2xl border border-slate-200 bg-[#F4F5FA] p-8 sm:p-10">
-                <p className="text-sm font-semibold text-slate-900">
+              <div className="mb-10 rounded-2xl border border-fg/10 bg-fg/[0.05] p-8 sm:p-10">
+                <p className="text-sm font-semibold text-fg">
                   In this article
                 </p>
 
-                <p className="mt-2 text-sm leading-6 text-slate-500">
+                <p className="mt-2 text-sm leading-6 text-fg/55">
                   A practical look at the ideas, technology and decisions behind
                   this topic.
                 </p>
               </div>
 
               <div className="prose prose-slate max-w-none">
-                <div className="text-[17px] leading-8 text-slate-600">
+                <div className="text-[17px] leading-8 text-fg/65">
                   <Markdown content={post.content} />
                 </div>
               </div>
 
               {/* Bottom navigation */}
-              <div className="mt-16 border-t border-slate-200 pt-8">
+              <div className="mt-16 border-t border-fg/10 pt-8">
                 <Link
                   href="/blog"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
@@ -175,9 +175,9 @@ export default async function BlogPostPage({
                       <Link
                         key={item.slug}
                         href={`/blog/${item.slug}`}
-                        className="group block border-b border-slate-200 py-5"
+                        className="group block border-b border-fg/10 py-5"
                       >
-                        <p className="mb-2 text-xs text-slate-400">
+                        <p className="mb-2 text-xs text-fg/45">
                           {new Date(item.date).toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",
@@ -185,7 +185,7 @@ export default async function BlogPostPage({
                           })}
                         </p>
 
-                        <h3 className="text-sm font-semibold leading-5 text-slate-900 transition-colors group-hover:text-primary">
+                        <h3 className="text-sm font-semibold leading-5 text-fg transition-colors group-hover:text-primary">
                           {item.title}
                         </h3>
 
@@ -203,7 +203,7 @@ export default async function BlogPostPage({
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-[#070B17] text-white">
+      <section className="relative overflow-hidden bg-transparent text-fg">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.12]"
           style={{
@@ -220,20 +220,20 @@ export default async function BlogPostPage({
             HAVE A PROJECT IN MIND?
           </p>
 
-          <h2 className="mx-auto max-w-2xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+          <h2 className="mx-auto max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
             Let's turn your
             <br />
-            <span className="text-primary">idea into reality.</span>
+            <span className="text-ocean">idea into reality.</span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-lg text-sm leading-6 text-white/50">
+          <p className="mx-auto mt-5 max-w-lg text-sm leading-6 text-fg/50">
             Have a challenge you'd like to solve? Let's talk about what we can
             build together.
           </p>
 
           <Link
             href="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-on-accent transition-transform hover:-translate-y-0.5"
           >
             Start a Conversation
             <ArrowRight className="h-4 w-4" />

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
-import "@workspace/ui/globals.css";
+import "./theme.css";
 import "./motion.css";
+import "./ocean.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { cn } from "@workspace/ui/lib/utils";
 import Footer from "@/components/footer";
@@ -98,10 +99,12 @@ export default function RootLayout({
         />
         <SmoothScroll />
         <ScrollProgress />
-        <Header />
-        <ThemeProvider>{children}</ThemeProvider>
-        <Footer />
-        <LeadCta />
+        <ThemeProvider defaultTheme="dark" enableSystem={false}>
+          <Header />
+          {children}
+          <Footer />
+          <LeadCta />
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>

@@ -59,24 +59,25 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0A0E1B] text-white">
+    <footer className="relative border-t border-fg/[0.06] bg-canvas-deep/60 text-fg backdrop-blur-sm">
+      <div className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-px max-w-3xl bg-gradient-to-r from-transparent via-brand/40 to-transparent" />
       <div className="container mx-auto px-6 lg:px-8">
         <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand */}
           <div className="lg:col-span-2">
             <Logo />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-fg/55">
               Building scalable web apps, mobile products, and digital
               experiences for startups and enterprises worldwide.
             </p>
-            <div className="mt-8 space-y-1 text-sm text-white/50">
+            <div className="mt-8 space-y-1 text-sm text-fg/50">
               <p>
-                <a href="mailto:info@crossord.com" className="transition hover:text-white">
+                <a href="mailto:info@crossord.com" className="transition hover:text-fg">
                   info@crossord.com
                 </a>
               </p>
               <p>
-                <a href="tel:+919872444928" className="transition hover:text-white">
+                <a href="tel:+919872444928" className="transition hover:text-fg">
                   +91 9872444928
                 </a>
               </p>
@@ -89,7 +90,7 @@ export default function Footer() {
                    key={s.label}
                    href={s.href}
                    aria-label={s.label}
-                   className="flex size-8 items-center justify-center rounded-md bg-white/5 text-white/70 transition hover:bg-white/10 hover:text-white"
+                   className="flex size-8 items-center justify-center rounded-md bg-fg/5 text-fg/70 transition hover:bg-fg/10 hover:text-fg"
                  >
                    {s.icon}
                  </Link>
@@ -100,7 +101,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-white/35">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-fg/35">
               Services
             </p>
             <ul className="space-y-3 text-sm">
@@ -108,7 +109,7 @@ export default function Footer() {
                 <li key={s.label}>
                   <Link
                     href={s.href}
-                    className="text-white/55 transition hover:text-white"
+                    className="text-fg/55 transition-colors hover:text-brand-soft"
                   >
                     {s.label}
                   </Link>
@@ -119,7 +120,7 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-white/35">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-fg/35">
               Company
             </p>
             <ul className="space-y-3 text-sm">
@@ -127,7 +128,7 @@ export default function Footer() {
                 <li key={c.label}>
                   <Link
                     href={c.href}
-                    className="text-white/55 transition hover:text-white"
+                    className="text-fg/55 transition-colors hover:text-brand-soft"
                   >
                     {c.label}
                   </Link>
@@ -138,7 +139,7 @@ export default function Footer() {
 
           {/* Legal */}
           <div>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-white/35">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-fg/35">
               Legal
             </p>
             <ul className="space-y-3 text-sm">
@@ -146,7 +147,7 @@ export default function Footer() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-white/55 transition hover:text-white"
+                    className="text-fg/55 transition-colors hover:text-brand-soft"
                   >
                     {l.label}
                   </Link>
@@ -156,7 +157,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-xs text-white/35 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-fg/10 py-6 text-xs text-fg/35 md:flex-row">
           <p> © {new Date().getFullYear()} Crossord. All rights reserved. </p>
         </div>
       </div>

@@ -26,7 +26,7 @@ export default function LoginPage() {
     return (
         <main className="min-h-screen flex items-center justify-center px-6">
             <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-6">
-                <h1 className="text-2xl font-bold">Sign in</h1>
+                <h1 className="text-2xl font-semibold">Sign in</h1>
                 <div className="grid gap-2">
                     <Label htmlFor="email">Email</Label>
                     <Input id="email" name="email" type="email" required />
