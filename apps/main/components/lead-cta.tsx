@@ -30,12 +30,12 @@ export function LeadCta() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
-        className="fixed bottom-6 right-6 z-50 hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,0.4)] transition-transform hover:scale-110 md:flex"
+        className="fixed bottom-6 right-6 z-50 hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-fg shadow-[0_10px_30px_rgba(37,211,102,0.4)] transition-transform hover:scale-110 md:flex"
       >
         <WhatsAppIcon className="h-7 w-7" />
       </a>
 
-      <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-white/10 bg-[#070B17]/95 pb-[env(safe-area-inset-bottom)] text-white backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-fg/10 bg-canvas/90 pb-[env(safe-area-inset-bottom)] text-fg backdrop-blur md:hidden">
         <a href={contact.phoneHref} className="flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium">
           <Phone className="h-4 w-4" />
           Call
@@ -49,7 +49,7 @@ export function LeadCta() {
           <MessageCircle className="h-4 w-4" />
           WhatsApp
         </a>
-        <Link href="/contact" className="flex flex-col items-center gap-1 bg-primary py-2.5 text-[11px] font-semibold">
+        <Link href="/contact" className="flex flex-col items-center gap-1 bg-primary py-2.5 text-[11px] font-semibold text-primary-foreground">
           <ArrowIcon />
           Get a Quote
         </Link>

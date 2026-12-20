@@ -23,11 +23,11 @@ export default async function BlogOgImage({ params }: { params: Promise<{ slug: 
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#070B17",
+          background: "linear-gradient(135deg, #0B1220 0%, #0F2A33 55%, #1E1B4B 100%)",
           color: "white",
         }}
       >
-        <div style={{ display: "flex", fontSize: 26, color: "#6478FF", fontWeight: 700, letterSpacing: 4 }}>
+        <div style={{ display: "flex", fontSize: 26, color: "#5EEAD4", fontWeight: 700, letterSpacing: 4 }}>
           CROSSORD INSIGHTS · {(post?.tag ?? "").toUpperCase()}
         </div>
         <div style={{ display: "flex", fontSize: 64, fontWeight: 800, lineHeight: 1.1 }}>

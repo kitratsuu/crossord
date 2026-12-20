@@ -16,7 +16,7 @@ const css = `
 
 export default function Loading() {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#070B17]">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-canvas">
       <style>{css}</style>
       <LogoMark tone="light" animated className="h-16 w-16" />
     </div>

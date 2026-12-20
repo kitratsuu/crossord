@@ -41,6 +41,10 @@ export const {
     }),
   ],
   callbacks: {
+    // Used by proxy.ts: anyone not signed in is sent to /login for /admin routes.
+    authorized({ auth }) {
+      return !!auth?.user;
+    },
     async jwt({ token, user }) {
       if (user) token.role = (user as any).role;
       return token;

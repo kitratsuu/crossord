@@ -32,7 +32,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         title: service.title,
         description: service.description,
         alternates: { canonical: `/services/${slug}` },
-        openGraph: { title: `${service.title} | Crossord`, description: service.description },
+        openGraph: {
+            title: `${service.title} | Crossord`,
+            description: service.description,
+            images: ["/opengraph-image"],
+        },
     };
 }
 
@@ -85,22 +89,22 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
     ];
 
     return (
-        <main className="min-h-screen bg-white">
+        <main className="min-h-screen bg-transparent">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
 
             {/* HERO */}
-            <section className="relative overflow-hidden bg-[#070B17] text-white">
+            <section className="relative overflow-hidden bg-transparent text-fg">
                 <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-primary/20 blur-[140px]" />
                 <div className="container relative mx-auto px-6 pt-32 pb-20 lg:px-8 lg:pt-40 lg:pb-24">
-                    <nav aria-label="Breadcrumb" className="mb-8 text-xs text-white/40">
-                        <Link href="/" className="hover:text-white">Home</Link>
+                    <nav aria-label="Breadcrumb" className="mb-8 text-xs text-fg/40">
+                        <Link href="/" className="hover:text-fg">Home</Link>
                         <span className="mx-2">/</span>
-                        <Link href="/services" className="hover:text-white">Services</Link>
+                        <Link href="/services" className="hover:text-fg">Services</Link>
                         <span className="mx-2">/</span>
-                        <span className="text-white/70">{service.title}</span>
+                        <span className="text-fg/70">{service.title}</span>
                     </nav>
 
                     <div className="flex items-center gap-4 mb-6">
@@ -115,10 +119,10 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
                         </Badge>
                     </div>
 
-                    <h1 className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
+                    <h1 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
                         {service.title}
                     </h1>
-                    <p className="mt-6 max-w-2xl text-lg leading-8 text-white/55">
+                    <p className="mt-6 max-w-2xl text-lg leading-8 text-fg/55">
                         {service.description}
                     </p>
 
@@ -132,7 +136,7 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
                             asChild
                             size="lg"
                             variant="outline"
-                            className="border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+                            className="border-fg/15 bg-fg/5 text-fg hover:bg-fg/10 hover:text-fg"
                         >
                             <Link href="#faq">Read FAQs</Link>
                         </Button>
@@ -141,14 +145,14 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
             </section>
 
             {/* OVERVIEW */}
-            <section className="bg-white">
+            <section className="bg-transparent">
                 <div className="container mx-auto grid gap-12 px-6 py-20 lg:grid-cols-[1.3fr_1fr] lg:px-8 lg:py-28">
                     <div>
                         <p className="text-xs font-semibold tracking-[0.2em] text-primary">OVERVIEW</p>
-                        <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 lg:text-4xl">
+                        <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-fg lg:text-4xl">
                             {service.shortDescription}
                         </h2>
-                        <div className="mt-6 space-y-5 text-base leading-8 text-slate-600">
+                        <div className="mt-6 space-y-5 text-base leading-8 text-fg/65">
                             {service.overview.map((paragraph) => (
                                 <p key={paragraph}>{paragraph}</p>
                             ))}
@@ -156,22 +160,22 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
                     </div>
 
                     <div className="space-y-6">
-                        <div className="rounded-2xl border border-slate-200 bg-[#F7F8FC] p-7">
-                            <h3 className="font-semibold text-slate-900">What you can expect</h3>
+                        <div className="rounded-2xl border border-fg/10 bg-fg/[0.05] p-7">
+                            <h3 className="font-semibold text-fg">What you can expect</h3>
                             <ul className="mt-5 space-y-4">
                                 {service.outcomes.map((outcome) => (
-                                    <li key={outcome} className="flex gap-3 text-sm leading-6 text-slate-600">
+                                    <li key={outcome} className="flex gap-3 text-sm leading-6 text-fg/65">
                                         <Check className="mt-1 h-4 w-4 shrink-0 text-primary" />
                                         {outcome}
                                     </li>
                                 ))}
                             </ul>
                         </div>
-                        <div className="rounded-2xl border border-slate-200 p-7">
-                            <h3 className="font-semibold text-slate-900">Ideal for</h3>
+                        <div className="rounded-2xl border border-fg/10 p-7">
+                            <h3 className="font-semibold text-fg">Ideal for</h3>
                             <ul className="mt-5 space-y-3">
                                 {service.idealFor.map((item) => (
-                                    <li key={item} className="flex gap-3 text-sm leading-6 text-slate-600">
+                                    <li key={item} className="flex gap-3 text-sm leading-6 text-fg/65">
                                         <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-primary" />
                                         {item}
                                     </li>
@@ -183,23 +187,23 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
             </section>
 
             {/* WHAT'S INCLUDED */}
-            <section className="bg-[#F4F5FA]">
+            <section className="bg-transparent">
                 <div className="container mx-auto px-6 py-20 lg:px-8 lg:py-28">
                     <p className="text-xs font-semibold tracking-[0.2em] text-primary">WHAT&apos;S INCLUDED</p>
-                    <h2 className="mt-4 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-slate-900 lg:text-4xl">
+                    <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-fg lg:text-4xl">
                         Everything you need, delivered by one team.
                     </h2>
                     <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                         {service.features.map((feature) => (
                             <div
                                 key={feature.title}
-                                className="rounded-2xl border border-slate-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_50px_-20px_rgba(47,84,235,0.35)]"
+                                className="rounded-2xl border border-fg/10 glass p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_50px_-20px_rgba(94,234,212,0.35)]"
                             >
                                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                     <Check className="h-4 w-4" />
                                 </div>
-                                <h3 className="mt-5 font-semibold text-slate-900">{feature.title}</h3>
-                                <p className="mt-2 text-sm leading-6 text-slate-600">{feature.description}</p>
+                                <h3 className="mt-5 font-semibold text-fg">{feature.title}</h3>
+                                <p className="mt-2 text-sm leading-6 text-fg/65">{feature.description}</p>
                             </div>
                         ))}
                     </div>
@@ -207,18 +211,18 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
             </section>
 
             {/* PROCESS */}
-            <section className="bg-white">
+            <section className="bg-transparent">
                 <div className="container mx-auto px-6 py-20 lg:px-8 lg:py-28">
                     <p className="text-xs font-semibold tracking-[0.2em] text-primary">HOW WE WORK</p>
-                    <h2 className="mt-4 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-slate-900 lg:text-4xl">
+                    <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-fg lg:text-4xl">
                         A clear process from idea to launch.
                     </h2>
                     <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
                         {processSteps.map((step, i) => (
                             <div key={step.title} className="border-t-2 border-primary/20 pt-6">
                                 <span className="text-sm font-bold text-primary">0{i + 1}</span>
-                                <h3 className="mt-3 text-lg font-semibold text-slate-900">{step.title}</h3>
-                                <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
+                                <h3 className="mt-3 text-lg font-semibold text-fg">{step.title}</h3>
+                                <p className="mt-2 text-sm leading-6 text-fg/65">{step.description}</p>
                             </div>
                         ))}
                     </div>
@@ -226,15 +230,15 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
             </section>
 
             {/* TECHNOLOGIES */}
-            <section className="bg-[#070B17] text-white">
+            <section className="bg-transparent text-fg">
                 <div className="container mx-auto px-6 py-20 lg:px-8">
                     <p className="text-xs font-semibold tracking-[0.2em] text-primary">TECHNOLOGIES</p>
-                    <h2 className="mt-4 text-3xl font-bold tracking-tight">Tools we use</h2>
+                    <h2 className="mt-4 text-3xl font-semibold tracking-tight">Tools we use</h2>
                     <ul className="mt-10 flex flex-wrap gap-3">
                         {service.technologies.map((tech) => (
                             <li
                                 key={tech}
-                                className="rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm text-white/80 transition-colors hover:border-primary/50 hover:text-white"
+                                className="rounded-full border border-fg/10 bg-fg/[0.04] px-5 py-2.5 text-sm text-fg/80 transition-colors hover:border-primary/50 hover:text-fg"
                             >
                                 {tech}
                             </li>
@@ -244,20 +248,20 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
             </section>
 
             {/* FAQ */}
-            <section id="faq" className="bg-white scroll-mt-24">
+            <section id="faq" className="bg-transparent scroll-mt-24">
                 <div className="container mx-auto max-w-3xl px-6 py-20 lg:py-28">
                     <p className="text-xs font-semibold tracking-[0.2em] text-primary">FAQ</p>
-                    <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 lg:text-4xl">
+                    <h2 className="mt-4 text-3xl font-semibold tracking-tight text-fg lg:text-4xl">
                         Frequently asked questions
                     </h2>
-                    <div className="mt-10 divide-y divide-slate-200 border-y border-slate-200">
+                    <div className="mt-10 divide-y divide-fg/10 border-y border-fg/10">
                         {service.faqs.map((faq) => (
                             <details key={faq.q} className="group py-6">
-                                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold text-slate-900">
+                                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold text-fg">
                                     {faq.q}
-                                    <ChevronDown className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+                                    <ChevronDown className="h-5 w-5 shrink-0 text-fg/45 transition-transform group-open:rotate-180" />
                                 </summary>
-                                <p className="mt-4 text-sm leading-7 text-slate-600">{faq.a}</p>
+                                <p className="mt-4 text-sm leading-7 text-fg/65">{faq.a}</p>
                             </details>
                         ))}
                     </div>
@@ -266,10 +270,10 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
 
             {/* RELATED READING */}
             {readingList.length > 0 && (
-                <section className="bg-white">
+                <section className="bg-transparent">
                     <div className="container mx-auto max-w-3xl px-6 pb-20">
-                        <h2 className="text-2xl font-bold text-slate-900">Related reading</h2>
-                        <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+                        <h2 className="text-2xl font-semibold text-fg">Related reading</h2>
+                        <div className="mt-6 divide-y divide-fg/10 border-y border-fg/10">
                             {readingList.map((post) => (
                                 <Link
                                     key={post.slug}
@@ -278,9 +282,9 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
                                 >
                                     <div>
                                         <p className="text-xs font-semibold uppercase tracking-wider text-primary">{post.tag}</p>
-                                        <p className="mt-1 font-semibold text-slate-900 group-hover:text-primary">{post.title}</p>
+                                        <p className="mt-1 font-semibold text-fg group-hover:text-primary">{post.title}</p>
                                     </div>
-                                    <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+                                    <ArrowRight className="h-4 w-4 shrink-0 text-fg/45 transition-transform group-hover:translate-x-1 group-hover:text-primary" />
                                 </Link>
                             ))}
                         </div>
@@ -289,9 +293,9 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
             )}
 
             {/* RELATED */}
-            <section className="bg-[#F4F5FA]">
+            <section className="bg-transparent">
                 <div className="container mx-auto px-6 py-20 lg:px-8">
-                    <h2 className="text-2xl font-bold text-slate-900">Related services</h2>
+                    <h2 className="text-2xl font-semibold text-fg">Related services</h2>
                     <div className="mt-8 grid gap-5 md:grid-cols-3">
                         {related.map((s) => {
                             const RelatedIcon = s.icon;
@@ -299,11 +303,11 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
                                 <Link
                                     key={s.slug}
                                     href={`/services/${s.slug}`}
-                                    className="group rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-primary/40"
+                                    className="group rounded-2xl border border-fg/10 glass p-6 transition-colors hover:border-primary/40"
                                 >
                                     <RelatedIcon className="h-5 w-5 text-primary" />
-                                    <h3 className="mt-4 font-semibold text-slate-900">{s.title}</h3>
-                                    <p className="mt-2 text-sm leading-6 text-slate-600">{s.shortDescription}</p>
+                                    <h3 className="mt-4 font-semibold text-fg">{s.title}</h3>
+                                    <p className="mt-2 text-sm leading-6 text-fg/65">{s.shortDescription}</p>
                                     <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
                                         Learn more
                                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -316,13 +320,13 @@ export default async function ServicePage({ params }: { params:  Promise<{ slug:
             </section>
 
             {/* CTA */}
-            <section className="relative overflow-hidden bg-[#070B17] text-white">
+            <section className="relative overflow-hidden bg-transparent text-fg">
                 <div className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-[130px]" />
                 <div className="container relative mx-auto px-6 py-24 text-center">
-                    <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
+                    <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
                         Ready to talk about your project?
                     </h2>
-                    <p className="mx-auto mt-4 max-w-xl text-white/55">
+                    <p className="mx-auto mt-4 max-w-xl text-fg/55">
                         Tell us what you&apos;re building and we&apos;ll get back to you within one business day with next steps.
                     </p>
                     <Button asChild size="lg" className="mt-9 gap-2 font-semibold">

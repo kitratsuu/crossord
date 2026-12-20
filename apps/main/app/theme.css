@@ -1,0 +1,17 @@
+/*
+ * Tailwind entry for the marketing site: the shared UI styles plus the
+ * semantic colours used by both themes (values live in ocean.css).
+ */
+@import "@workspace/ui/globals.css";
+
+@theme inline {
+  --color-fg: var(--fg);
+  --color-canvas: var(--canvas);
+  --color-canvas-deep: var(--canvas-deep);
+  --color-surface: var(--surface);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --color-on-accent: var(--on-accent);
+}

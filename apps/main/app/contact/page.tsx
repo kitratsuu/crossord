@@ -20,10 +20,10 @@ import {
 } from "lucide-react";
 
 const fieldClass =
-  "h-12 rounded-xl bg-slate-50 dark:bg-slate-50 border-slate-200 dark:border-slate-200 text-slate-900 placeholder:text-slate-400 px-4 focus-visible:ring-primary";
+  "h-12 rounded-xl bg-fg/[0.05] border-fg/10 text-fg placeholder:text-fg/45 px-4 focus-visible:ring-primary";
 
 const selectClass =
-  "h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-primary";
+  "h-12 w-full rounded-xl border border-fg/10 bg-fg/[0.05] px-4 text-sm text-fg outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
 const budgets = [
   "Under ₹1 lakh",
@@ -60,9 +60,9 @@ export default function ContactPage() {
   }, [state.success]);
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-transparent">
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#070B17] text-white">
+      <section className="relative overflow-hidden bg-transparent text-fg">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.14]"
           style={{
@@ -84,13 +84,13 @@ export default function ContactPage() {
 
           <div className="grid gap-10 lg:grid-cols-[1fr_380px] lg:items-end">
             <div>
-              <h1 className="max-w-3xl text-5xl font-bold leading-[1] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
+              <h1 className="max-w-3xl text-5xl font-semibold leading-[1] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
                 Let's build
                 <br />
-                <span className="text-primary">something great.</span>
+                <span className="text-ocean">something great.</span>
               </h1>
 
-              <p className="mt-7 max-w-2xl text-base leading-7 text-white/55 sm:text-lg">
+              <p className="mt-7 max-w-2xl text-base leading-7 text-fg/55 sm:text-lg">
                 Have an idea, a business challenge, or a product you want to
                 bring to life? Tell us about it. We'll help you figure out the
                 right way forward.
@@ -98,7 +98,7 @@ export default function ContactPage() {
             </div>
 
             <div className="hidden lg:block">
-              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur">
+              <div className="flex items-center gap-3 rounded-2xl border border-fg/10 bg-fg/[0.04] p-5 backdrop-blur">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
                   <Sparkles className="h-5 w-5" />
                 </div>
@@ -107,7 +107,7 @@ export default function ContactPage() {
                   <p className="text-sm font-semibold">
                     Start with a conversation
                   </p>
-                  <p className="mt-1 text-xs text-white/40">
+                  <p className="mt-1 text-xs text-fg/40">
                     No pressure. Just ideas.
                   </p>
                 </div>
@@ -118,12 +118,12 @@ export default function ContactPage() {
       </section>
 
       {/* CONTACT AREA */}
-      <section className="relative bg-[#F4F5FA]">
+      <section className="relative bg-transparent">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.3]"
           style={{
             backgroundImage:
-              "radial-gradient(circle, rgba(15,23,42,0.08) 1px, transparent 1px)",
+              "radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px)",
             backgroundSize: "26px 26px",
           }}
         />
@@ -131,7 +131,7 @@ export default function ContactPage() {
         <div className="container relative mx-auto px-6 py-16 lg:px-8 lg:py-24">
           <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
             {/* FORM CARD */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-10">
+            <div className="rounded-3xl border border-fg/10 glass p-7 shadow-sm sm:p-10">
               {!state.success ? (
                 <>
                   <div className="mb-9">
@@ -139,11 +139,11 @@ export default function ContactPage() {
                       YOUR PROJECT
                     </p>
 
-                    <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                    <h2 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
                       Tell us what you're building.
                     </h2>
 
-                    <p className="mt-3 max-w-lg text-sm leading-6 text-slate-500">
+                    <p className="mt-3 max-w-lg text-sm leading-6 text-fg/55">
                       Give us a little context and we'll get back to you with
                       the next steps.
                     </p>
@@ -154,7 +154,7 @@ export default function ContactPage() {
                       <div className="grid gap-2">
                         <Label
                           htmlFor="name"
-                          className="text-sm font-medium text-slate-700"
+                          className="text-sm font-medium text-fg/80"
                         >
                           Your Name
                           <span className="ml-0.5 text-red-500" aria-hidden>*</span>
@@ -172,7 +172,7 @@ export default function ContactPage() {
                       <div className="grid gap-2">
                         <Label
                           htmlFor="email"
-                          className="text-sm font-medium text-slate-700"
+                          className="text-sm font-medium text-fg/80"
                         >
                           Email Address
                           <span className="ml-0.5 text-red-500" aria-hidden>*</span>
@@ -193,10 +193,10 @@ export default function ContactPage() {
                       <div className="grid gap-2">
                         <Label
                           htmlFor="phone"
-                          className="text-sm font-medium text-slate-700"
+                          className="text-sm font-medium text-fg/80"
                         >
                           Phone / WhatsApp
-                          <span className="ml-1 text-slate-400">(optional)</span>
+                          <span className="ml-1 text-fg/45">(optional)</span>
                         </Label>
 
                         <Input
@@ -212,7 +212,7 @@ export default function ContactPage() {
                       <div className="grid gap-2">
                         <Label
                           htmlFor="service"
-                          className="text-sm font-medium text-slate-700"
+                          className="text-sm font-medium text-fg/80"
                         >
                           Service you need
                         </Label>
@@ -240,10 +240,10 @@ export default function ContactPage() {
                       <div className="grid gap-2">
                         <Label
                           htmlFor="budget"
-                          className="text-sm font-medium text-slate-700"
+                          className="text-sm font-medium text-fg/80"
                         >
                           Estimated budget
-                          <span className="ml-1 text-slate-400">(optional)</span>
+                          <span className="ml-1 text-fg/45">(optional)</span>
                         </Label>
 
                         <select id="budget" name="budget" defaultValue="" className={selectClass}>
@@ -259,10 +259,10 @@ export default function ContactPage() {
                     <div className="grid gap-2">
                       <Label
                         htmlFor="company"
-                        className="text-sm font-medium text-slate-700"
+                        className="text-sm font-medium text-fg/80"
                       >
                         Company
-                        <span className="ml-1 text-slate-400">(optional)</span>
+                        <span className="ml-1 text-fg/45">(optional)</span>
                       </Label>
 
                       <Input
@@ -283,7 +283,7 @@ export default function ContactPage() {
                     <div className="grid gap-2">
                       <Label
                         htmlFor="message"
-                        className="text-sm font-medium text-slate-700"
+                        className="text-sm font-medium text-fg/80"
                       >
                         Tell us about your project
                         <span className="ml-0.5 text-red-500" aria-hidden>*</span>
@@ -295,7 +295,7 @@ export default function ContactPage() {
                         required
                         rows={7}
                         placeholder="What are you looking to build? What problem are you trying to solve?"
-                        className="resize-none rounded-xl bg-slate-50 dark:bg-slate-50 border-slate-200 dark:border-slate-200 text-slate-900 placeholder:text-slate-400 p-4 focus-visible:ring-primary"
+                        className="resize-none rounded-xl bg-fg/[0.05] border-fg/10 text-fg placeholder:text-fg/45 p-4 focus-visible:ring-primary"
                       />
                     </div>
 
@@ -304,7 +304,7 @@ export default function ContactPage() {
                     )}
 
                     <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="max-w-xs text-xs leading-5 text-slate-400">
+                      <p className="max-w-xs text-xs leading-5 text-fg/45">
                         We'll only use your information to respond to your
                         enquiry.
                       </p>
@@ -327,11 +327,11 @@ export default function ContactPage() {
                     <CheckCircle2 className="h-8 w-8" />
                   </div>
 
-                  <h2 className="text-3xl font-bold text-slate-900">
+                  <h2 className="text-3xl font-semibold text-fg">
                     Message received.
                   </h2>
 
-                  <p className="mt-4 max-w-md text-sm leading-6 text-slate-500">
+                  <p className="mt-4 max-w-md text-sm leading-6 text-fg/55">
                     Thanks for reaching out. We'll review your project and get
                     back to you within one business day.
                   </p>
@@ -351,12 +351,12 @@ export default function ContactPage() {
 
             {/* CONTACT INFO */}
             <div className="space-y-5">
-              <div className="rounded-3xl bg-[#0A0E1B] p-7 text-white sm:p-8">
+              <div className="rounded-3xl bg-fg/[0.035] p-7 text-fg sm:p-8">
                 <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-primary">
                   CONTACT DETAILS
                 </p>
 
-                <h2 className="mb-8 text-2xl font-bold">
+                <h2 className="mb-8 text-2xl font-semibold">
                   We'd love to hear from you.
                 </h2>
 
@@ -392,12 +392,12 @@ export default function ContactPage() {
               </div>
 
               {/* RESPONSE CARD */}
-              <div className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-8">
+              <div className="rounded-3xl border border-fg/10 glass p-7 sm:p-8">
                 <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <ClockIcon />
                 </div>
 
-                <h3 className="font-semibold text-slate-900">
+                <h3 className="font-semibold text-fg">
                   What happens next?
                 </h3>
 
@@ -416,7 +416,7 @@ export default function ContactPage() {
       </section>
 
       {/* BOTTOM CTA */}
-      <section className="relative overflow-hidden bg-[#070B17] text-white">
+      <section className="relative overflow-hidden bg-transparent text-fg">
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-[130px]" />
 
         <div className="container relative mx-auto px-6 py-20 text-center lg:px-8 lg:py-24">
@@ -424,13 +424,13 @@ export default function ContactPage() {
             HAVE QUESTIONS?
           </p>
 
-          <h2 className="mx-auto max-w-2xl text-3xl font-bold leading-tight sm:text-4xl">
+          <h2 className="mx-auto max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">
             Not sure where to start?
             <br />
-            <span className="text-white/50">That's what we're here for.</span>
+            <span className="text-fg/50">That's what we're here for.</span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-lg text-sm leading-6 text-white/45">
+          <p className="mx-auto mt-5 max-w-lg text-sm leading-6 text-fg/45">
             You don't need to have everything figured out before contacting us.
             Let's start with a conversation.
           </p>
@@ -446,7 +446,7 @@ export default function ContactPage() {
               asChild
               size="lg"
               variant="outline"
-              className="gap-2 border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+              className="gap-2 border-fg/15 bg-fg/5 text-fg hover:bg-fg/10 hover:text-fg"
             >
               <a href="tel:+919872444928">
                 <Phone className="h-4 w-4" />
@@ -479,16 +479,16 @@ function ContactItem({
       rel={external ? "noopener noreferrer" : undefined}
       className="group flex items-start gap-4"
     >
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-primary transition-colors group-hover:bg-primary/20">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-fg/[0.06] text-primary transition-colors group-hover:bg-primary/20">
         <Icon className="h-4 w-4" />
       </div>
 
       <div>
-        <p className="mb-1 text-xs font-medium uppercase tracking-wider text-white/35">
+        <p className="mb-1 text-xs font-medium uppercase tracking-wider text-fg/35">
           {label}
         </p>
 
-        <p className="text-sm font-medium text-white/80 transition-colors group-hover:text-white">{value}</p>
+        <p className="text-sm font-medium text-fg/80 transition-colors group-hover:text-fg">{value}</p>
       </div>
     </a>
   );
@@ -501,7 +501,7 @@ function Step({ number, text }: { number: string; text: string }) {
         {number}
       </span>
 
-      <p className="text-sm text-slate-500">{text}</p>
+      <p className="text-sm text-fg/55">{text}</p>
     </div>
   );
 }

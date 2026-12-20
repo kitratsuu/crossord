@@ -20,35 +20,35 @@ const technologies = [
 
 export default function TechStack() {
   return (
-    <section className="relative overflow-hidden border-t border-white/[0.07] bg-[#080D19]">
+    <section className="relative overflow-hidden border-t border-fg/[0.07] bg-transparent">
       {/* Subtle background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[180px] w-[700px] -translate-x-1/2 rounded-full bg-[#4C68FF]/[0.06] blur-[100px]" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[180px] w-[700px] -translate-x-1/2 rounded-full bg-brand/[0.06] blur-[100px]" />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 py-8 lg:px-10 lg:py-9">
         <div className="flex flex-col items-center gap-7 lg:flex-row lg:gap-12">
           {/* Label */}
           <div className="flex shrink-0 items-center gap-3">
-            <span className="h-px w-7 bg-[#526DFF]" />
+            <span className="h-px w-7 bg-brand" />
 
-            <p className="text-[9px] font-bold tracking-[0.25em] text-[#7183FF]">
+            <p className="text-[9px] font-bold tracking-[0.25em] text-brand">
               TECHNOLOGIES &amp; PLATFORMS WE WORK WITH
             </p>
           </div>
 
           {/* Divider */}
-          <div className="hidden h-6 w-px bg-white/10 lg:block" />
+          <div className="hidden h-6 w-px bg-fg/10 lg:block" />
 
           {/* Technologies */}
           <ul className="flex w-full flex-1 flex-wrap items-center justify-center gap-x-8 gap-y-5 lg:justify-between">
             {technologies.map(({ name, icon: Icon }) => (
               <li
                 key={name}
-                className="group flex items-center gap-2.5 text-white/35 transition-all duration-300 hover:text-white/80"
+                className="group flex items-center gap-2.5 text-fg/35 transition-all duration-300 hover:text-fg/80"
               >
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.025] transition-all duration-300 group-hover:border-[#6378FF]/30 group-hover:bg-[#6378FF]/10">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-fg/[0.08] bg-fg/[0.025] transition-all duration-300 group-hover:border-brand/30 group-hover:bg-brand/10">
                   <Icon
                     aria-hidden="true"
-                    className="h-3.5 w-3.5 transition-colors duration-300 group-hover:text-[#7183FF]"
+                    className="h-3.5 w-3.5 transition-colors duration-300 group-hover:text-brand"
                   />
                 </div>
 

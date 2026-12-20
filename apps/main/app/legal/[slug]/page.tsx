@@ -25,7 +25,7 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
   return (
     <main className="min-h-screen">
       <div className="container mx-auto max-w-3xl px-6 pt-32 pb-20">
-        <h1 className="text-4xl font-bold">{page.title}</h1>
+        <h1 className="text-4xl font-semibold">{page.title}</h1>
         <div className="mt-10 space-y-8">
           {page.sections.map((s) => (
             <section key={s.heading}>

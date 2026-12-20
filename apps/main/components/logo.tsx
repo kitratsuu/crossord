@@ -26,12 +26,14 @@ export function LogoMark({
   tone?: "dark" | "light";
   animated?: boolean;
 }) {
-  const ink = tone === "light" ? "#FFFFFF" : "#14161C";
+  // Cells follow the current text colour, so the mark works on light and dark themes.
+  void tone;
+  const ink = "currentColor";
 
   return (
     <svg
       viewBox="0 0 168 168"
-      className={cn("h-8 w-8", className)}
+      className={cn("h-8 w-8 text-fg", className)}
       role="img"
       aria-label="Crossord"
     >
@@ -74,7 +76,7 @@ export function Logo({
         width={371}
         height={60}
         priority
-        className={cn("h-4 w-auto", tone === "dark" && "invert-[.9] hue-rotate-180")}
+        className={cn("logo-word h-4 w-auto", tone === "dark" && "invert-[.9] hue-rotate-180")}
       />
     </span>
   );

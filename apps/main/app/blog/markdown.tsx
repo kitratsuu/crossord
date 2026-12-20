@@ -5,7 +5,7 @@ import { Fragment } from "react";
 function inline(text: string) {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith("**") && part.endsWith("**") ? (
-      <strong key={i} className="font-semibold text-slate-900">
+      <strong key={i} className="font-semibold text-fg">
         {part.slice(2, -2)}
       </strong>
     ) : (
@@ -25,13 +25,13 @@ export function Markdown({ content }: { content: string }) {
 
         if (first.startsWith("### "))
           return (
-            <h3 key={i} className="mt-10 text-xl font-bold text-slate-900">
+            <h3 key={i} className="mt-10 text-xl font-bold text-fg">
               {first.slice(4)}
             </h3>
           );
         if (first.startsWith("## "))
           return (
-            <h2 key={i} className="mt-14 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 key={i} className="mt-14 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
               {first.slice(3)}
             </h2>
           );
