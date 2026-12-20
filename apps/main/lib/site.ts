@@ -11,4 +11,6 @@ export const contact = {
   phone: "+91 9872444928",
   phoneHref: "tel:+919872444928",
   whatsappHref: "https://wa.me/919872444928",
+  // Redirects to the Google Calendar booking page (see next.config.ts)
+  bookingHref: "/book-a-meeting",
 };

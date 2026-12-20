@@ -1,5 +1,6 @@
-import { ArrowRight, Sparkles, MessageCircle } from "lucide-react";
+import { ArrowRight, CalendarDays, Sparkles, MessageCircle } from "lucide-react";
 import Link from "next/link";
+import { contact } from "@/lib/site";
 
 export default function CTA() {
   return (
@@ -74,6 +75,16 @@ export default function CTA() {
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>
+
+            <a
+              href={contact.bookingHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-fg/15 bg-fg/5 px-7 text-[12px] font-bold text-fg transition-colors duration-300 hover:bg-fg/10"
+            >
+              <CalendarDays className="h-4 w-4" />
+              Book a 15-min Call
+            </a>
           </div>
         </div>
 

@@ -3,10 +3,18 @@
 import { Logo } from "@/components/logo";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, ChevronRight, Menu, X } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarDays,
+  ChevronDown,
+  ChevronRight,
+  Menu,
+  X,
+} from "lucide-react";
 
 import { Button } from "@workspace/ui/components/button";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { contact } from "@/lib/site";
 
 const services = [
   {
@@ -228,6 +236,20 @@ export default function Header() {
             {/* DESKTOP CTA */}
             <div className="hidden items-center gap-2 md:flex">
               <ThemeToggle />
+              <a
+                href={contact.bookingHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  hidden h-9 items-center gap-1.5 rounded-full border border-fg/15
+                  px-3.5 text-[13px] font-medium text-fg/80
+                  transition-colors hover:bg-fg/5 hover:text-fg
+                  lg:flex
+                "
+              >
+                <CalendarDays className="h-3.5 w-3.5" />
+                Book a Call
+              </a>
               <Button asChild className="btn-ocean h-9 gap-2 rounded-full px-4 text-[13px] font-semibold">
                 <Link href="/contact">
                   Get in Touch
@@ -357,6 +379,23 @@ export default function Header() {
                     Get in Touch
                     <ArrowRight className="h-4 w-4" />
                   </Link>
+                </Button>
+
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="mt-3 w-full justify-center gap-2 rounded-full border-fg/15 bg-fg/5 text-fg hover:bg-fg/10 hover:text-fg"
+                >
+                  <a
+                    href={contact.bookingHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeMobileMenu}
+                  >
+                    <CalendarDays className="h-4 w-4" />
+                    Book a 15-min Call
+                  </a>
                 </Button>
               </div>
             </div>

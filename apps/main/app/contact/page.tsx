@@ -9,8 +9,10 @@ import { Input } from "@workspace/ui/components/input";
 import { Label } from "@workspace/ui/components/label";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { submitContactForm, type ContactFormState } from "./actions";
+import { contact } from "@/lib/site";
 import {
   ArrowRight,
+  CalendarDays,
   CheckCircle2,
   Mail,
   MapPin,
@@ -345,6 +347,16 @@ export default function ContactPage() {
                     <MessageCircle className="h-4 w-4" />
                     Need it faster? Chat with us on WhatsApp
                   </a>
+
+                  <a
+                    href={contact.bookingHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+                  >
+                    <CalendarDays className="h-4 w-4" />
+                    Or book a 15-min call now
+                  </a>
                 </div>
               )}
             </div>
@@ -361,6 +373,14 @@ export default function ContactPage() {
                 </h2>
 
                 <div className="space-y-7">
+                  <ContactItem
+                    icon={CalendarDays}
+                    label="Book a call"
+                    value="Pick a time for a free 15-min video call"
+                    href={contact.bookingHref}
+                    newTab
+                  />
+
                   <ContactItem
                     icon={Mail}
                     label="Email"
@@ -437,6 +457,17 @@ export default function ContactPage() {
 
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <Button asChild size="lg" className="gap-2 font-semibold">
+              <a href={contact.bookingHref} target="_blank" rel="noopener noreferrer">
+                <CalendarDays className="h-4 w-4" />
+                Book a 15-min Call
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="gap-2 border-fg/15 bg-fg/5 text-fg hover:bg-fg/10 hover:text-fg"
+            >
               <a href="https://wa.me/919872444928" target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp Us
@@ -465,13 +496,15 @@ function ContactItem({
   label,
   value,
   href,
+  newTab = false,
 }: {
   icon: React.ElementType;
   label: string;
   value: string;
   href: string;
+  newTab?: boolean;
 }) {
-  const external = href.startsWith("http");
+  const external = newTab || href.startsWith("http");
   return (
     <a
       href={href}

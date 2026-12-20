@@ -81,6 +81,16 @@ export default function Footer() {
                   +91 9872444928
                 </a>
               </p>
+              <p>
+                <a
+                  href="/book-a-meeting"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-primary transition hover:text-fg"
+                >
+                  Book a 15-min call →
+                </a>
+              </p>
             </div>
             {/*
              <div className="mt-8 flex gap-3">
